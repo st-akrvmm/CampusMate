@@ -1,9 +1,9 @@
 package academic;
 
 public abstract class Person {
-    String name;
-    int id;
-    String email;
+    protected String name;
+    protected int id;
+    protected String email;
 
     public Person(String name, int id, String email){
         this.name = name;
