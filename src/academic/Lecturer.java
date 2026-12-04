@@ -1,14 +1,20 @@
 package academic;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Lecturer extends Person{
-    int noOfCourses_teach;
+    private List<Course> courseTeach = new ArrayList<>();
     String salary;
 
 
-    public Lecturer(String name, int id, String email, int noOfCourses_teach, String salary) {
+    public Lecturer(String name, int id, String email, String salary) {
         super(name, id, email);
-        this.noOfCourses_teach = noOfCourses_teach;
         this.salary = salary;
+    }
+
+    public void addCourse(Course t){
+        courseTeach.add(t);
     }
 
     public void teach(){
@@ -19,9 +25,6 @@ public class Lecturer extends Person{
         System.out.println(name + " has stopped teaching!");
     }
 
-    public int getNoOfCourses_teach(){
-        return noOfCourses_teach;
-    }
 
     public String getSalary(){
         return salary;

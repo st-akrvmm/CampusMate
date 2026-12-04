@@ -2,12 +2,19 @@ package main;
 
 import academic.Course;
 import academic.InvalidDataException;
+import academic.Lecturer;
 import academic.Student;
 
 public class main {
     public static void main(String[] args) throws InvalidDataException {
 
         Student student = new Student("Akram", 97782, "examplestudent@gmail.com");
+        Lecturer lecturer = new Lecturer("Akram", 97782, "examplestudent@gmail.com", "899e");
+
+        Course chemistry = new Course("CHEM101", "Chemistry");   //instantitating lecturer course composition and making sure it runs
+        lecturer.addCourse(chemistry);
+        System.out.println(chemistry);
+
 
         Course math = new Course("MTH101", "Math");
         Course physics = new Course("PHY101", "Physics");
