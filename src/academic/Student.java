@@ -26,20 +26,6 @@ public class Student extends Person{
     }
 
     @Override
-    public String getName(){
-        return name;
-    }
-
-    @Override
-    public int getId(){
-        return id;
-    }
-
-    @Override
-    public String getEmail(){
-        return email;
-    }
-    @Override
     public void displaySummary() {
         System.out.println("--- Student ---");
         System.out.println("Name:  " + getName());
