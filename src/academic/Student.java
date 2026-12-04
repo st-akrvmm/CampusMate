@@ -1,30 +1,28 @@
 package academic;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Student extends Person{
-    int noOfCourses = 3;
+    private List<Course> courses = new ArrayList<>();
 
-
-    public Student(String name, int id, int noOfCourses, String email) {
+    public Student(String name, int id, String email) {
         super(name, id, email);
-        this.noOfCourses = noOfCourses;
     }
 
     public void study(){
         System.out.println(name + " is studying!");
     }
 
-    public void addCourse(int number_of_courses_added){
-        noOfCourses = noOfCourses + number_of_courses_added;
-        System.out.println("Successfully added " + number_of_courses_added + " Course(s)!");
-        System.out.println("Current number of course(s): " + noOfCourses);
-
+    public void addCourse(Course c){
+        courses.add(c);
     }
 
-    public void dropCourse(int number_of_courses_dropped){
-        noOfCourses = noOfCourses - number_of_courses_dropped;
-        System.out.println("Successfully dropped " + number_of_courses_dropped + " Course(s)!");
-        System.out.println("Current number of course(s): " + noOfCourses);
+    public void dropCourse(Course c){
+        courses.remove(c);
+    }
 
+    public int getCourseCount(){
+        return courses.size();
     }
 
     @Override
