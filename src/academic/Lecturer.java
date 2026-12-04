@@ -21,6 +21,10 @@ public class Lecturer extends Person{
         courseTeach.remove(t);
     }
 
+    public int getCourseCount(){
+        return courseTeach.size();
+    }
+
     public void teach(){
         System.out.println(name + " is teaching!");
     }
