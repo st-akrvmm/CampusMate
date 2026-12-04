@@ -5,10 +5,10 @@ import java.util.List;
 
 public class Lecturer extends Person{
     private List<Course> courseTeach = new ArrayList<>();
-    Double salary;
+    private double salary;
 
 
-    public Lecturer(String name, int id, String email, Double salary) {
+    public Lecturer(String name, int id, String email, double salary) {
         super(name, id, email);
         this.salary = salary;
     }
@@ -33,8 +33,15 @@ public class Lecturer extends Person{
         System.out.println(getName() + " has stopped teaching!");
     }
 
-    public Double getSalary(){
+    public double getSalary(){
         return salary;
+    }
+
+    public double setSalary(double newSalary){
+        if(newSalary > 0){
+            salary = newSalary;
+        }
+        return newSalary;
     }
 
     @Override
