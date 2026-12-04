@@ -17,6 +17,10 @@ public class Lecturer extends Person{
         courseTeach.add(t);
     }
 
+    public void dropCourse(Course t){
+        courseTeach.remove(t);
+    }
+
     public void teach(){
         System.out.println(name + " is teaching!");
     }
