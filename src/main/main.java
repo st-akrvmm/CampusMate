@@ -18,9 +18,7 @@ public class main {
         student.addCourse(physics);
         student.addCourse(biology);
 
-
         student.dropCourse(physics);
-        student.getCourseCount();
         System.out.println("Number of courses: " + student.getCourseCount());
 
         student.displaySummary();
