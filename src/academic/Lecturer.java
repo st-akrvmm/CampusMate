@@ -33,7 +33,6 @@ public class Lecturer extends Person{
         System.out.println(name + " has stopped teaching!");
     }
 
-
     public String getSalary(){
         return salary;
     }

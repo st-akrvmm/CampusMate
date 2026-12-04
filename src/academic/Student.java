@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Student extends Person{
-    private final List<Course> coursesStudy = new ArrayList<>();
+    private final List<Course> courseStudy = new ArrayList<>();
 
     public Student(String name, int id, String email) {
         super(name, id, email);
@@ -14,15 +14,15 @@ public class Student extends Person{
     }
 
     public void addCourse(Course c){
-        coursesStudy.add(c);
+        courseStudy.add(c);
     }
 
     public void dropCourse(Course c){
-        coursesStudy.remove(c);
+        courseStudy.remove(c);
     }
 
     public int getCourseCount(){
-        return coursesStudy.size();
+        return courseStudy.size();
     }
 
     @Override
