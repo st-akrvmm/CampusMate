@@ -1,7 +1,7 @@
 package academic;
 
 public class Student extends Person{
-    int noOfCourses;
+    int noOfCourses = 3;
 
 
     public Student(String name, int id, int noOfCourses) {
@@ -9,16 +9,19 @@ public class Student extends Person{
         this.noOfCourses = noOfCourses;
     }
 
-    void study(){
-        return;
+    public void study(){
+        System.out.println(name + " is studying!");
     }
 
-    void addCourse(){
-        return;
+    public void addCourse(int number_of_courses_added){
+        noOfCourses = noOfCourses + number_of_courses_added;
+        System.out.println("Successfully added " + number_of_courses_added + " Course(s)!");
     }
 
-    void dropCourse(){
-        return;
+    public void dropCourse(int number_of_courses_dropped){
+        noOfCourses = noOfCourses - number_of_courses_dropped;
+        System.out.println("Successfully dropped " + number_of_courses_dropped + " Course(s)!");
+
     }
 
     @Override
