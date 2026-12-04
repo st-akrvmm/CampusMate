@@ -26,11 +26,11 @@ public class Lecturer extends Person{
     }
 
     public void teach(){
-        System.out.println(name + " is teaching!");
+        System.out.println(getName() + " is teaching!");
     }
 
     public void stopTeaching(){
-        System.out.println(name + " has stopped teaching!");
+        System.out.println(getName() + " has stopped teaching!");
     }
 
     public String getSalary(){

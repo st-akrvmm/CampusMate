@@ -9,7 +9,7 @@ public class main {
     public static void main(String[] args) throws InvalidDataException {
 
         Student student = new Student("Akram", 97782, "examplestudent@gmail.com");
-        Lecturer lecturer = new Lecturer("Akram", 97782, "examplestudent@gmail.com", "899e");
+        Lecturer lecturer = new Lecturer("Jo", 97782, "examplestudent@gmail.com", "899e");
 
         Course chemistry = new Course("CHEM101", "Chemistry");   //instantitating lecturer course composition and making sure it runs
         lecturer.addCourse(chemistry);
@@ -29,5 +29,7 @@ public class main {
         System.out.println("Number of courses: " + student.getCourseCount());
 
         student.displaySummary();
+
+        lecturer.teach();
     }
 }

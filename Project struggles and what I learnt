@@ -6,3 +6,4 @@ Things I am learning Java Project:
 4: abstract methods forcing classes to implement the method
 5: Polymorphism
 6: I am struggling so much with the concept of composition however something made it click for me when I just wrote the code without understanding it fully and then tried rewriting it again for a second class
+7: I was getting errors using access modifiers a topic I have struggled to truly the grasp the concepts till now, had to wrap my variables behind getters and setters and access variables through them when I had my variables private, cannot access them from another class witout doing so.
