@@ -5,7 +5,7 @@ public abstract class Person {
     protected int id;
     protected String email;
 
-    public Person(String name, int id, String email){
+    public Person(String name, int id, String email) {
         this.name = name;
         this.id = id;
         this.email = email;
@@ -13,9 +13,15 @@ public abstract class Person {
 
     public abstract void displaySummary();
 
-    public abstract String getName();
+    public String getName() {
+        return name;
+    }
 
-    public abstract int getId();
+    public int getId() {
+        return id;
+    }
 
-    public abstract String getEmail();
+    public String getEmail() {
+        return email;
+    }
 }
