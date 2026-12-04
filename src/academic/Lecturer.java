@@ -2,12 +2,12 @@ package academic;
 
 public class Lecturer extends Person{
     int noOfCourses_teach;
-    int salary;
+    String salary;
 
 
-    public Lecturer(String name, int id, String email, int noOfCourses, int salary) {
+    public Lecturer(String name, int id, String email, int noOfCourses_teach, String salary) {
         super(name, id, email);
-        this.noOfCourses_teach = noOfCourses;
+        this.noOfCourses_teach = noOfCourses_teach;
         this.salary = salary;
     }
 
@@ -29,11 +29,16 @@ public class Lecturer extends Person{
         return noOfCourses_teach;
     }
 
+    public String getSalary(){
+        return salary;
+    }
+
     @Override
     public void displaySummary() {
         System.out.println("--- Lecturer ---");
         System.out.println("Name:  " + getName());
         System.out.println("ID:    " + getId());
         System.out.println("Email: " + getEmail());
+        System.out.println("Salary: " + getSalary());
     }
 }
