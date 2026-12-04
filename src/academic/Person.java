@@ -9,8 +9,5 @@ public abstract class Person {
         this.id = id;
     }
 
-    void displaySummary(){
-        System.out.println("Student name: " + name + " ID: " + id);
-    }
-
+    public abstract void displaySummary();
 }
