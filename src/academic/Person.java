@@ -12,4 +12,10 @@ public abstract class Person {
     }
 
     public abstract void displaySummary();
+
+    public abstract String getName();
+
+    public abstract int getId();
+
+    public abstract String getEmail();
 }

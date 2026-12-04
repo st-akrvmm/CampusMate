@@ -11,11 +11,10 @@ public class main {
         student.study();
         student.displaySummary();
 
-        Lecturer l1 = new Lecturer("Joseph", 3949, "29teach@yahoo.com", 5, "$59999");
+        Lecturer l1 = new Lecturer("Joseph", 3949, "jo124@uni.edu", 5, "$59999");
         l1.displaySummary();
-
-
-
+        l1.teach();
+        l1.stopTeaching();
 
     }
 }

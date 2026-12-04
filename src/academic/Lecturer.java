@@ -19,17 +19,17 @@ public class Lecturer extends Person{
         System.out.println(name + " has stopped teaching!");
     }
 
-
+    @Override
     public String getName(){
         return name;
     }
 
-
+    @Override
     public int getId(){
         return id;
     }
 
-
+    @Override
     public String getEmail(){
         return email;
     }

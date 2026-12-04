@@ -27,16 +27,17 @@ public class Student extends Person{
 
     }
 
+    @Override
     public String getName(){
         return name;
     }
 
-
+    @Override
     public int getId(){
         return id;
     }
 
-
+    @Override
     public String getEmail(){
         return email;
     }
