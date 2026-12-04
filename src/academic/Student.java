@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Student extends Person{
-    private final List<Course> courseStudy = new ArrayList<>();
+    private List<Course> courseStudy = new ArrayList<>();
 
     public Student(String name, int id, String email) {
         super(name, id, email);
