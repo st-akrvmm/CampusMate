@@ -32,7 +32,7 @@ public class Student extends Person{
     }
 
 
-    public int getID(){
+    public int getId(){
         return id;
     }
 
@@ -40,10 +40,11 @@ public class Student extends Person{
     public String getEmail(){
         return email;
     }
-
     @Override
-    public void displaySummary(){
-        System.out.println("Student name: " + name + "\n" +  " ID: " + id + "\n" + " No of courses: " + noOfCourses);
-
+    public void displaySummary() {
+        System.out.println("--- Student ---");
+        System.out.println("Name:  " + getName());
+        System.out.println("ID:    " + getId());
+        System.out.println("Email: " + getEmail());
     }
 }

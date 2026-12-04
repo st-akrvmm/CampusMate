@@ -8,6 +8,7 @@ public class main {
         student.dropCourse(7);
         student.addCourse(1);
         student.study();
+        student.displaySummary();
 
 
 
