@@ -10,7 +10,7 @@ public class Lecturer extends Person{
 
     public Lecturer(String name, int id, String email, double salary) {
         super(name, id, email);
-        this.salary = salary;
+        setSalary(salary);
     }
 
     public void addCourse(Course t){
@@ -37,11 +37,10 @@ public class Lecturer extends Person{
         return salary;
     }
 
-    public double setSalary(double newSalary){
+    public void setSalary(double newSalary){
         if(newSalary > 0){
             salary = newSalary;
         }
-        return newSalary;
     }
 
     @Override

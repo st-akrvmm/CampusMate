@@ -16,6 +16,8 @@ public class main {
         lecturer.addCourse(chemistry);
         lecturer.dropCourse(chemistry);
         lecturer.getCourseCount();
+        lecturer.setSalary(50.00);
+        System.out.println("Updated Salary = " + lecturer.getSalary());
         System.out.println("Courses; " + lecturer.getCourseCount());
 
 //
