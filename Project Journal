@@ -13,4 +13,4 @@ Three steps to creating custom Exceptions that I learned:
 
 - Create actual customException class with super and pass in message parameter
 - Then try and catch blocks in the main class
-- In the method you want to implement the custom Exception, I need to throw it and also create the exception object
+- In the method you want to implement the custom Exception using throw and new
