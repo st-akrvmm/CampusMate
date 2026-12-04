@@ -11,6 +11,15 @@ public class Lecturer extends Person{
         this.salary = salary;
     }
 
+    public void teach(){
+        System.out.println(name + " is teaching!");
+    }
+
+    public void stopTeaching(){
+        System.out.println(name + " has stopped teaching!");
+    }
+
+
     public String getName(){
         return name;
     }
