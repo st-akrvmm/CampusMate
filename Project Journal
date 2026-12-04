@@ -8,3 +8,9 @@ Things I am learning Java Project:
 6: I am struggling so much with the concept of composition however something made it click for me when I just wrote the code without understanding it fully and then tried rewriting it again for a second class
 7: I was getting errors using access modifiers a topic I have struggled to truly the grasp the concepts till now, had to wrap my variables behind getters and setters and access variables through them when I had my variables private, cannot access them from another class witout doing so.
 8: I keep forgetting when I make use of setter id need to use it in the constructor when doing this. eg this.salary = setSalary(salary)
+
+Three steps to creating custom Exceptions that I learned:
+
+- Create actual customException class with super and pass in message parameter
+- Then try and catch blocks in the main class
+- In the method you want to implement the custom Exception, I need to throw it and also create the exception object

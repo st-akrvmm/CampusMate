@@ -8,7 +8,7 @@ public class Lecturer extends Person{
     private double salary;
 
 
-    public Lecturer(String name, int id, String email, double salary) {
+    public Lecturer(String name, int id, String email, double salary) throws InvalidDataException {
         super(name, id, email);
         setSalary(salary);
     }
@@ -36,11 +36,12 @@ public class Lecturer extends Person{
     public double getSalary(){
         return salary;
     }
-
-    public void setSalary(double newSalary){
-        if(newSalary > 0){
+//
+    public void setSalary(double newSalary) throws InvalidDataException  {
+            if(newSalary < 0){
+                throw new InvalidDataException("Error! Input a value greater than 0");
+            }
             salary = newSalary;
-        }
     }
 
     @Override
