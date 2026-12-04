@@ -1,7 +1,29 @@
 package academic;
 
 public class Student extends Person{
-    public Student(String name, String email, String id) {
-        super(name, email, id);
+    int noOfCourses;
+
+
+    public Student(String name, int id, int noOfCourses) {
+        super(name, id);
+        this.noOfCourses = noOfCourses;
+    }
+
+    void study(){
+        return;
+    }
+
+    void addCourse(){
+        return;
+    }
+
+    void dropCourse(){
+        return;
+    }
+
+    @Override
+    public void displaySummary(){
+        System.out.println("Student name: " + name + "\n" +  " ID: " + id + "\n" + " No of courses: " + noOfCourses);
+
     }
 }
