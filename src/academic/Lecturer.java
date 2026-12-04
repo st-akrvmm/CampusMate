@@ -1,15 +1,14 @@
 package academic;
 
 public class Lecturer extends Person{
-    String email;
 
 
-    public Lecturer(String name, String email, int id) {
-        super(name, id);
+    public Lecturer(String name, int id, String email) {
+        super(name, id, email);
 
-        this.email = email;
 
     }
+
 
     @Override
     public void displaySummary() {
