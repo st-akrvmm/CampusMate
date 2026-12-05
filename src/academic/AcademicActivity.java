@@ -1,14 +1,38 @@
 package academic;
 
 public abstract class AcademicActivity {
-    String courseName;
-    String type; //Type of the assessment (Quiz, finals, midterms)
-    String dateDue;  //Due date of the assessment
-    int duration;  //Duration to complete assessment type
-    int grade;  //final grade of assessment in %
+    private String courseName;
+    private String type; //Type of the assessment (Quiz, finals, midterms)
+    private String dateDue;  //Due date of the assessment
+    private int duration;  //Duration to complete assessment type
+    private int grade;  //final grade of assessment in %
 
-    public AcademicActivity(String name, String type, String dateDue, int duration){
+    public AcademicActivity(String courseName, String type, String dateDue, int duration, int grade){
+        this.courseName = courseName;
+        this.type = type;
+        this.dateDue = dateDue;
+        this.duration = duration;
+        this.grade = grade;
+    }
 
+    public String getCourseName(){
+        return courseName;
+    }
+
+    public int getGrade(){
+        return grade;
+    }
+
+    public String getType(){
+        return type;
+    }
+
+    public String getDateDue(){
+        return dateDue;
+    }
+
+    public int getDuration(){
+        return duration;
     }
 
 }
