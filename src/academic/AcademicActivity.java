@@ -6,13 +6,15 @@ public abstract class AcademicActivity {
     private String dateDue;  //Due date of the assessment
     private int assessmentDuration;  //Duration to complete assessment type
     private int finalGrade;  //final grade of assessment in %
+    private boolean status;
 
-    public AcademicActivity(String courseName, String type, String dateDue, int duration, int grade){
+    public AcademicActivity(String courseName, String type, String dateDue, int assessmentDuration, int grade, boolean status){
         this.courseName = courseName;
         this.type = type;
         this.dateDue = dateDue;
-        this.assessmentDuration = duration;
+        this.assessmentDuration = assessmentDuration;
         this.finalGrade = grade;
+        this.status = status;
     }
 
     public String getCourseName(){
@@ -34,5 +36,10 @@ public abstract class AcademicActivity {
     public int getAssessmentDuration(){
         return assessmentDuration;
     }
+
+    public boolean getStatus(){
+        return status;
+    }
+
 
 }
