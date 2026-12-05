@@ -41,5 +41,9 @@ public abstract class AcademicActivity {
         return status;
     }
 
+    protected void setStatus(boolean status) {
+        this.status = status;
+    }
+
 
 }

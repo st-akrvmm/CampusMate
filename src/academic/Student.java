@@ -8,7 +8,6 @@ public class Student extends Person{
 
     public Student(String name, int id, String email) {
         super(name, id, email);
-        this.assignment = new Assignment("Math", "Problem Set", "2026-12-12", 60, 0, false, assignment.student);
     }
 
     public void study(){
