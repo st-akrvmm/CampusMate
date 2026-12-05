@@ -4,14 +4,14 @@ public abstract class AcademicActivity {
     private String courseName;
     private String type; //Type of the assessment (Quiz, finals, midterms)
     private String dateDue;  //Due date of the assessment
-    private int duration;  //Duration to complete assessment type
+    private int assessmentDuration;  //Duration to complete assessment type
     private int finalGrade;  //final grade of assessment in %
 
     public AcademicActivity(String courseName, String type, String dateDue, int duration, int grade){
         this.courseName = courseName;
         this.type = type;
         this.dateDue = dateDue;
-        this.duration = duration;
+        this.assessmentDuration = duration;
         this.finalGrade = grade;
     }
 
@@ -31,8 +31,8 @@ public abstract class AcademicActivity {
         return dateDue;
     }
 
-    public int getDuration(){
-        return duration;
+    public int getAssessmentDuration(){
+        return assessmentDuration;
     }
 
 }
