@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Student extends Person {
     private List<Course> courseStudy = new ArrayList<>();
-    private Assignment assignment;
+    private AcademicActivity activity;
     private String major;
 
     // Constructor with custom ID
-    public Student(String name, int id, String email, Assignment assignment, String major) throws InvalidDataException {
+    public Student(String name, int id, String email, AcademicActivity activity, String major) throws InvalidDataException {
         super(name, id, email);
-        this.assignment = assignment;
+        this.activity = activity;
         setMajor(major);
     }
 
@@ -50,10 +50,10 @@ public class Student extends Person {
     }
 
     public void getDescription() {
-        if (assignment != null) {
-            assignment.getDescription();
+        if (activity != null) {
+            System.out.println(activity.getDescription());
         } else {
-            System.out.println("No assignment assigned.");
+            System.out.println("No activity assigned.");
         }
     }
 

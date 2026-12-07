@@ -8,9 +8,9 @@ import java.util.Scanner;
 public class main {
     public static void main(String[] args) throws InvalidDataException {
 
-        Assignment a1 = new Assignment("Problem Set 1", "Math", "2026-12-12", 10);
-        Assignment a2 = new Assignment("Problem Set 1", "Math", "2026-12-12", 10);
-        Assignment a3 = new Assignment("Problem Set 2", "Math", "2026-12-19", 10);
+        AcademicActivity a1 = new Assignment("Problem Set 1", "Math", "2026-12-12", 10);
+        AcademicActivity a2 = new Assignment("Problem Set 1", "Math", "2026-12-12", 10);
+        AcademicActivity a3 = new Assignment("Problem Set 2", "Math", "2026-12-19", 10);
 
         Student student1 = new Student("Akram", 202400610, "amsani@uofcanada.edu.eg", a1, "Data Analytics");
         Student student2 = new Student("Sani", 123456786, "examplestudent@gmail.com", a2, "Mechanical Engineering");
@@ -25,6 +25,7 @@ public class main {
         student1.study();
         student3.study();
         student1.getDescription();
+
 
     }
 }
