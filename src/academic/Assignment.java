@@ -1,6 +1,6 @@
 package academic;
 
-public class Assignment extends AcademicActivity { ;
+public class Assignment extends AcademicActivity {
 
     public Assignment(String title, String courseName, String dueDate, double weight)
             throws InvalidDataException {
@@ -9,6 +9,7 @@ public class Assignment extends AcademicActivity { ;
 
     @Override
     public String getDescription(){
-        return "Assignment: " + getTitle() + " (" + getCourseName() + "), due " + getDueDate();
+        System.out.println("Assignment: " + getTitle() + " (" + getCourseName() + "), due " + getDueDate());
+        return "";
     }
 }

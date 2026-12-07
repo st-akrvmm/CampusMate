@@ -6,8 +6,9 @@ public class Student extends Person{
     private List<Course> courseStudy = new ArrayList<>();
     private Assignment assignment;
 
-    public Student(String name, int id, String email) {
+    public Student(String name, int id, String email, Assignment assignment) {
         super(name, id, email);
+        this.assignment = assignment;
     }
 
     public void study(){
@@ -24,6 +25,10 @@ public class Student extends Person{
 
     public int getCourseCount(){
         return courseStudy.size();
+    }
+
+    public void getDescription(){
+        assignment.getDescription();
     }
 
     @Override
