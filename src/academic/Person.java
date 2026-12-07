@@ -5,10 +5,10 @@ public abstract class Person {
     private int id;
     private String email;
 
-    public Person(String name, int newid, String email) throws InvalidDataException{
+    public Person(String name, int id, String email) throws InvalidDataException{
         setName(name);
         setEmail(email);
-        setId(newid);
+        setId(id);
     }
 
     // Abstract method //
@@ -29,11 +29,11 @@ public abstract class Person {
         return id;
     }
 
-    public void setId(int newid) throws InvalidDataException {
-        if (newid < 0 || String.valueOf(newid).length() != 5) {
+    public void setId(int id) throws InvalidDataException {
+        if (id < 0 || String.valueOf(id).length() != 5) {
             throw new InvalidDataException("Error! ID must be a positive 5-digit number.");
         }
-        id = newid;
+        this.id = id;
     }
 
     public String getEmail() {
