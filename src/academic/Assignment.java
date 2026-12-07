@@ -7,9 +7,12 @@ public class Assignment extends AcademicActivity {
         super(title, courseName, dueDate, weight);
     }
 
+    public String getAssignmentDescription() {
+        return "Assignment: " + getTitle() + " (" + getCourseName() + "), due " + getDueDate();
+    }
+
     @Override
-    public String getDescription(){
-        System.out.println("Assignment: " + getTitle() + " (" + getCourseName() + "), due " + getDueDate());
-        return "";
+    public String getDescription() {
+        return getAssignmentDescription();
     }
 }

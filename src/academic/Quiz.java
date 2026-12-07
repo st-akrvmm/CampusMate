@@ -42,10 +42,14 @@ public class Quiz extends AcademicActivity {
         return getWeight() / numberOfQuestions;
     }
 
-    @Override
-    public String getDescription() {
+    public String getQuizDescription() {
         return "Quiz: " + getTitle() + " (" + getCourseName() + "), due " + getDueDate()
                 + ", " + numberOfQuestions + " questions, " + timeLimitMinutes + " min"
                 + (openBook ? ", open book" : ", closed book");
+    }
+
+    @Override
+    public String getDescription() {
+        return getQuizDescription();
     }
 }
