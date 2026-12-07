@@ -8,8 +8,8 @@ public class Lecturer extends Person{
     private double salary;
 
 
-    public Lecturer(String name, int id, String email, double salary) throws InvalidDataException {
-        super(name, id, email);
+    public Lecturer(String name, int newid, String email, double salary) throws InvalidDataException {
+        super(name, newid, email);
         setSalary(salary);
     }
 
