@@ -15,3 +15,11 @@ Three steps to creating custom Exceptions that I learned:
 - Create actual customException class with super and pass in message parameter
 - Then try and catch blocks in the main class
 - In the method you want to implement the custom Exception using throw and new
+
+=========
+AI USAGE DURING THE PROJECT
+=========
+
+1: Used AI to Gap check my code against the guidelines, I see what still needs to be fullfilled then go ahead and write the code.
+2: Used AI to write the Person.java email validator cleaned.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$") format
+3:

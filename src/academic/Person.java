@@ -6,14 +6,9 @@ public abstract class Person {
     private String email;
 
     public Person(String name, int newid, String email) throws InvalidDataException{
-        this.name = name;
-        this.email = email;
+        setName(name);
+        setEmail(email);
         setId(newid);
-    }
-
-    // Overloaded constructor
-    public Person(String name, String email) throws InvalidDataException {
-        this(name, 00000, email); // Added the default ID (10000) in the middle
     }
 
     // Abstract method //
@@ -21,6 +16,13 @@ public abstract class Person {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String newName) throws InvalidDataException {
+        if (newName == null || newName.trim().isEmpty()) {
+            throw new InvalidDataException("Error! Name cannot be empty.");
+        }
+        name = newName.trim();
     }
 
     public int getId(){
@@ -36,6 +38,20 @@ public abstract class Person {
 
     public String getEmail() {
         return email;
+    }
+
+    public void setEmail(String newEmail) throws InvalidDataException {
+        if (newEmail == null || newEmail.trim().isEmpty()) {
+            throw new InvalidDataException("Error! Email cannot be empty.");
+        }
+
+        String cleaned = newEmail.trim();
+
+        if (!cleaned.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$")) {
+            throw new InvalidDataException("Error! Email must look like name@example.com.");
+        }
+
+        email = cleaned;
     }
 
 }
