@@ -30,8 +30,8 @@ public abstract class Person {
     }
 
     public void setId(int id) throws InvalidDataException {
-        if (id < 0 || String.valueOf(id).length() != 5) {
-            throw new InvalidDataException("Error! ID must be a positive 5-digit number.");
+        if (id < 0 || String.valueOf(id).length() != 9) {
+            throw new InvalidDataException("Error! ID must be a positive 9-digit number.");
         }
         this.id = id;
     }

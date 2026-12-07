@@ -9,8 +9,8 @@ public class Student extends Person {
     private String major;
 
     // Constructor with custom ID
-    public Student(String name, int newid, String email, Assignment assignment, String major) throws InvalidDataException {
-        super(name, newid, email);
+    public Student(String name, int id, String email, Assignment assignment, String major) throws InvalidDataException {
+        super(name, id, email);
         this.assignment = assignment;
         setMajor(major);
     }
@@ -63,7 +63,7 @@ public class Student extends Person {
         System.out.println("Name:    " + getName());
         System.out.println("ID:      " + getId());
         System.out.println("Email:   " + getEmail());
-        System.out.println("Major:   " + major);
+        System.out.println("Major:   " + getMajor());
         System.out.println("Courses: " + getCourseCount() + " enrolled");
         System.out.println("=============================");
     }
