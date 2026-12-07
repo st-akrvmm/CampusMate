@@ -13,7 +13,10 @@ public class Lecturer extends Person{
         setSalary(salary);
     }
 
-    public void addCourse(Course t){
+    public void addCourse(Course t) throws InvalidDataException {
+        if (t == null) {
+            throw new InvalidDataException("Error! Course cannot be null.");
+        }
         courseTeach.add(t);
     }
 
@@ -23,6 +26,10 @@ public class Lecturer extends Person{
 
     public int getCourseCount(){
         return courseTeach.size();
+    }
+
+    public List<Course> getCourses() {
+        return new ArrayList<>(courseTeach);
     }
 
     public void teach(){

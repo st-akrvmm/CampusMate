@@ -10,7 +10,8 @@ public abstract class AcademicActivity {
 
     public AcademicActivity(String title, String courseName, String dueDate, double weight)
             throws InvalidDataException {
-        if (title.trim().isEmpty() || courseName.trim().isEmpty()) {
+        if (title == null || title.trim().isEmpty()
+                || courseName == null || courseName.trim().isEmpty()) {
             throw new InvalidDataException("Title and course cannot be empty");
         }
         if (weight < 0 || weight > 100) {

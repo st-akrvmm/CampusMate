@@ -7,7 +7,7 @@ public class Exam extends AcademicActivity {
     public Exam(String title, String courseName, String dueDate, double weight,
                 String room, int durationMinutes) throws InvalidDataException {
         super(title, courseName, dueDate, weight);   // parent checks the shared fields
-        if (room.trim().isEmpty()) {
+        if (room == null || room.trim().isEmpty()) {
             throw new InvalidDataException("Room cannot be empty");
         }
         if (durationMinutes <= 0) {

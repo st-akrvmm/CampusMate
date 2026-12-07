@@ -35,10 +35,11 @@ public class Student extends Person {
         }
     }
 
-    public void addCourse(Course c) {
-        if (c != null) {
-            courseStudy.add(c);
+    public void addCourse(Course c) throws InvalidDataException {
+        if (c == null) {
+            throw new InvalidDataException("Error! Course cannot be null.");
         }
+        courseStudy.add(c);
     }
 
     public void dropCourse(Course c) {
@@ -47,6 +48,10 @@ public class Student extends Person {
 
     public int getCourseCount() {
         return courseStudy.size();
+    }
+
+    public List<Course> getCourses() {
+        return new ArrayList<>(courseStudy);
     }
 
     public void getDescription() {

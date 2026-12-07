@@ -5,7 +5,8 @@ public class Course {
     private String title;
 
     public Course(String code, String title) throws InvalidDataException {
-        if (code.trim().isEmpty() || title.trim().isEmpty()) {
+        if (code == null || code.trim().isEmpty()
+                || title == null || title.trim().isEmpty()) {
             throw new InvalidDataException("Course code and title cannot be empty");
         }
         this.code = code;
