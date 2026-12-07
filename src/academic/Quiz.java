@@ -34,8 +34,8 @@ public class Quiz extends AcademicActivity {
         return openBook;
     }
 
-    public double getTimePerQuestion() {
-        return (double) timeLimitMinutes / numberOfQuestions;
+    public String getTimePerQuestion() {
+        return (double) timeLimitMinutes / numberOfQuestions + " minutes";
     }
 
     public double getPointsPerQuestion() {
