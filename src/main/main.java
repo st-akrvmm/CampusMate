@@ -3,6 +3,7 @@ package main;
 import academic.*;
 
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 public class main {
@@ -20,12 +21,27 @@ public class main {
 
         student1.addCourse(new Course("CHEM101", "Chemistry"));
         student1.addCourse(new Course("CHEM102", "Advanced Chemistry"));
+//
+//        student1.displaySummary();
+//        student1.study();
+//        student3.study();
+//        student1.getDescription();
 
-        student1.displaySummary();
-        student1.study();
-        student3.study();
-        student1.getDescription();
+        // Test getCourses() on Student
+        System.out.println("--- " + student1.getName() + " courses ---");
+        for (Course c : student1.getCourses()) {
+            System.out.println("  " + c);
+        }
 
+
+
+        // Test getCourses() on Lecturer
+        Lecturer lecturer1 = new Lecturer("Joseph", 123456789, "joseph@example.com", 98789.78);
+        lecturer1.addCourse(new Course("CS101", "Java"));
+        System.out.println("--- " + lecturer1.getName() + " courses ---");
+        for (Course c : lecturer1.getCourses()) {
+            System.out.println(c);
+        }
 
     }
 }
