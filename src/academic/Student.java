@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Student extends Person {
     private List<Course> courseStudy = new ArrayList<>();
+    private List<Enrollment> enrollments = new ArrayList<>();
     private AcademicActivity activity;
     private String major;
 
@@ -52,6 +53,29 @@ public class Student extends Person {
 
     public List<Course> getCourses() {
         return new ArrayList<>(courseStudy);
+    }
+
+    public void addEnrollment(Enrollment enrollment) throws InvalidDataException {
+        if (enrollment == null) {
+            throw new InvalidDataException("Error! Enrollment cannot be null.");
+        }
+
+        for (Enrollment e : enrollments) {
+            if (e.getCourse().getCode().equalsIgnoreCase(enrollment.getCourse().getCode())
+                    && e.getSemester().equalsIgnoreCase(enrollment.getSemester())) {
+                throw new InvalidDataException("Error! Student already enrolled in this course for this semester.");
+            }
+        }
+
+        enrollments.add(enrollment);
+    }
+
+    public List<Enrollment> getEnrollments() {
+        return new ArrayList<>(enrollments);
+    }
+
+    public int getEnrollmentCount() {
+        return enrollments.size();
     }
 
     public void getDescription() {

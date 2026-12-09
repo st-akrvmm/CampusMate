@@ -1,0 +1,67 @@
+package academic;
+
+public class Enrollment {
+    private Student student;
+    private Course course;
+    private String semester;
+    private double score;       // 0 to 100
+    private boolean completed;
+
+    public Enrollment(Student student, Course course, String semester) throws InvalidDataException {
+        if (student == null || course == null) {
+            throw new InvalidDataException("Error! Student and course cannot be null.");
+        }
+        if (semester == null || semester.trim().isEmpty()) {
+            throw new InvalidDataException("Error! Semester cannot be empty.");
+        }
+        this.student = student;
+        this.course = course;
+        this.semester = semester.trim();
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public String getSemester() {
+        return semester;
+    }
+
+    public double getScore() {
+        return score;
+    }
+
+    public void setScore(double score) throws InvalidDataException {
+        if (score < 0 || score > 100) {
+            throw new InvalidDataException("Error! Score must be between 0 and 100");
+        }
+        this.score = score;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void markCompleted() {
+        completed = true;
+    }
+
+    public String getStatus() {
+        if (completed && getScore() >= 60) {
+            return "Completed - Passed";
+        }
+        if (completed && getScore() < 60) {
+            return "Completed - Failed";
+        }
+        return "In progress";
+    }
+
+    @Override
+    public String toString() {
+        return student.getName() + " enrolled in " + course + " (" + semester + ") - " + getStatus();
+    }
+}

@@ -45,7 +45,7 @@ public class Lecturer extends Person{
     }
 //
     public void setSalary(double newSalary) throws InvalidDataException  {
-            if(newSalary < 0){
+            if(newSalary < 0 || newSalary == 0){
                 throw new InvalidDataException("Error! Input a value greater than 0");
             }
             salary = newSalary;
