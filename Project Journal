@@ -22,4 +22,4 @@ AI USAGE DURING THE PROJECT
 
 1: Used AI to Gap check my code against the guidelines, I see what still needs to be fullfilled then go ahead and write the code.
 2: Used AI to write the Person.java email validator cleaned.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$") format
-3:
+3: Used AI to write the README.md file
