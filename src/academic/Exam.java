@@ -13,7 +13,7 @@ public class Exam extends AcademicActivity {
         if (durationMinutes <= 0) {
             throw new InvalidDataException("Duration must be more than 0");
         }
-        this.room = room;
+        this.room = room.trim();
         this.durationMinutes = durationMinutes;
     }
 

@@ -17,6 +17,13 @@ public class Lecturer extends Person{
         if (t == null) {
             throw new InvalidDataException("Error! Course cannot be null.");
         }
+
+        for (Course course : courseTeach) {
+            if (course.getCode().equalsIgnoreCase(t.getCode())) {
+                throw new InvalidDataException("Error! Course already added.");
+            }
+        }
+
         courseTeach.add(t);
     }
 

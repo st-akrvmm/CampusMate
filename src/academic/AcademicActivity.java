@@ -11,15 +11,16 @@ public abstract class AcademicActivity {
     public AcademicActivity(String title, String courseName, String dueDate, double weight)
             throws InvalidDataException {
         if (title == null || title.trim().isEmpty()
-                || courseName == null || courseName.trim().isEmpty()) {
-            throw new InvalidDataException("Title and course cannot be empty");
+                || courseName == null || courseName.trim().isEmpty()
+                || dueDate == null || dueDate.trim().isEmpty()) {
+            throw new InvalidDataException("Title, course and due date cannot be empty");
         }
         if (weight < 0 || weight > 100) {
             throw new InvalidDataException("Weight must be between 0 and 100");
         }
-        this.title = title;
-        this.courseName = courseName;
-        this.dueDate = dueDate;
+        this.title = title.trim();
+        this.courseName = courseName.trim();
+        this.dueDate = dueDate.trim();
         this.weight = weight;
     }
 

@@ -9,8 +9,8 @@ public class Course {
                 || title == null || title.trim().isEmpty()) {
             throw new InvalidDataException("Course code and title cannot be empty");
         }
-        this.code = code;
-        this.title = title;
+        this.code = code.trim();
+        this.title = title.trim();
     }
 
     public String getCode() {
