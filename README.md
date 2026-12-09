@@ -2,7 +2,7 @@
 
 CampusMate is a Java project for students and lecturers at a university. It models people, courses and academic activities like assignments, exams and quizzes.
 
-Right now it is still a simple demo program. `main.java` creates a few sample students and a lecturer, adds courses to them, and prints the courses. There is no menu yet and no saved files yet.
+Right now it is still a simple demo program. `main.java` creates a few sample students and a lecturer, adds courses to them, registers them in `Campus`, adds enrollments for Akram, and prints the courses and enrollments. There is no menu yet and no saved files yet.
 
 ## Team
 
@@ -68,7 +68,8 @@ There is no login. The demo data is hard-coded in `src/main/main.java`.
 - Lecturer: Joseph, ID 123456789, email joseph@example.com
 - Courses added in the demo: CHEM101, CHEM102 and CS101
 - Activities created in the demo: Math assignments and a CS101 quiz
+- Enrollments in the demo: Akram in CHEM101 (score 85, completed) and CS101 (in progress) for Fall 2026
 
 ## Notes
 
-This is still a work in progress. Data is not saved between runs yet, and `main.java` is a demo instead of a proper menu. The import process for courses and people is not there yet either.
+This is still a work in progress. Data is not saved between runs yet, and `main.java` is a demo instead of a proper menu.
