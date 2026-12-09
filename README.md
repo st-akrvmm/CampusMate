@@ -50,6 +50,12 @@ The output should look like this:
   CHEM102 - Advanced Chemistry
 --- Joseph courses ---
 CS101 - Java
+--- Campus registry ---
+People registered: 4
+Found ID 202400610: Akram
+--- Akram enrollments ---
+  Akram enrolled in CHEM101 - Chemistry (Fall 2026) - Completed - Passed
+  Akram enrolled in CS101 - Java (Fall 2026) - In progress
 ```
 
 There is no login. The demo data is hard-coded in `src/main/main.java`.
@@ -58,7 +64,7 @@ There is no login. The demo data is hard-coded in `src/main/main.java`.
 
 - Student: Akram, ID 202400610, email amsani@uofcanada.edu.eg, major Data Analytics
 - Student: Sani, ID 123456786, email examplestudent@gmail.com, major Mechanical Engineering
-- Student: Tahir, ID 123456759, email examplestudent@gmail.com, no major
+- Student: Tahir, ID 123456759, email tahir@example.com, no major
 - Lecturer: Joseph, ID 123456789, email joseph@example.com
 - Courses added in the demo: CHEM101, CHEM102 and CS101
 - Activities created in the demo: Math assignments and a CS101 quiz
