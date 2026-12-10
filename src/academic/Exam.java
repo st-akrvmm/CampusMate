@@ -1,5 +1,7 @@
 package academic;
 
+import utilities.InvalidDataException;
+
 public class Exam extends AcademicActivity {
     private String room;
     private int durationMinutes;

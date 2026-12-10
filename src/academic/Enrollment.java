@@ -1,5 +1,7 @@
 package academic;
 
+import utilities.InvalidDataException;
+
 public class Enrollment {
     private Student student;
     private Course course;

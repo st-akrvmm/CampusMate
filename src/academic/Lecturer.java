@@ -3,6 +3,8 @@ package academic;
 import java.util.ArrayList;
 import java.util.List;
 
+import utilities.InvalidDataException;
+
 public class Lecturer extends Person{
     private List<Course> courseTeach = new ArrayList<>();
     private double salary;

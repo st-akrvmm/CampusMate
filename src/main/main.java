@@ -1,6 +1,7 @@
 package main;
 
 import academic.*;
+import utilities.InvalidDataException;
 
 import java.util.InputMismatchException;
 import java.util.List;

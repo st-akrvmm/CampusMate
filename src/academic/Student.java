@@ -3,6 +3,8 @@ package academic;
 import java.util.ArrayList;
 import java.util.List;
 
+import utilities.InvalidDataException;
+
 public class Student extends Person {
     private List<Course> courseStudy = new ArrayList<>();
     private List<Enrollment> enrollments = new ArrayList<>();

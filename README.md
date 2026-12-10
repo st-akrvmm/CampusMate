@@ -20,7 +20,7 @@ We are a team of two.
 - `AcademicActivity` is the parent of `Assignment`, `Exam` and `Quiz`. Each child writes its own description.
 - `Campus` keeps a list of people and checks for duplicate IDs and emails using a list, a map and a set.
 - `Enrollment` connects one student to one course for a semester. It also stores the score and whether the course is completed.
-- `InvalidDataException` is used when data is invalid, for example an empty name, a bad email, or a score outside 0 to 100.
+- `utilities.InvalidDataException` is used when data is invalid, for example an empty name, a bad email, or a score outside 0 to 100.
 
 ## How to run
 

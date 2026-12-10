@@ -1,4 +1,4 @@
-package academic;
+package utilities;
 
 public class InvalidDataException extends Exception {
 

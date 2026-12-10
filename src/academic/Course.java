@@ -1,5 +1,7 @@
 package academic;
 
+import utilities.InvalidDataException;
+
 public class Course {
     private String code;
     private String title;
