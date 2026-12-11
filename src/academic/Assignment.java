@@ -1,5 +1,7 @@
 package academic;
 
+import utilities.InvalidDataException;
+
 public class Assignment extends AcademicActivity {
 
     public Assignment(String title, String courseName, String dueDate, double weight)

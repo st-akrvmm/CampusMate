@@ -1,5 +1,7 @@
 package academic;
 
+import utilities.InvalidDataException;
+
 public abstract class AcademicActivity {
     private String title;
     private String courseName;

@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import utilities.InvalidDataException;
+
 public class Campus {
     private List<Person> people = new ArrayList<>();
     private Map<Integer, Person> peopleById = new HashMap<>();

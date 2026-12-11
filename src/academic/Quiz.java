@@ -1,5 +1,7 @@
 package academic;
 
+import utilities.InvalidDataException;
+
 public class Quiz extends AcademicActivity {
     private int numberOfQuestions;
     private int timeLimitMinutes;
