@@ -58,10 +58,10 @@ public class main {
         System.out.println("People registered: " + campus.getPersonCount());
         System.out.println("Found ID 202400610: " + campus.findById(202400610).getName());
 
-        Enrollment enrollment1 = new Enrollment(student1, chem101, "Fall 2026");
+        Enrollment enrollment1 = new Enrollment(student1, chem101, "Fall 2026", new PassFailGradingStrategy(50));
         enrollment1.setScore(85);
         enrollment1.markCompleted();
-        Enrollment enrollment2 = new Enrollment(student1, cs101, "Fall 2026");
+        Enrollment enrollment2 = new Enrollment(student1, cs101, "Fall 2026", new StandardGradingStrategy());
         student1.addEnrollment(enrollment1);
         student1.addEnrollment(enrollment2);
 

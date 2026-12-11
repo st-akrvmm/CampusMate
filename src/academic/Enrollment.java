@@ -8,8 +8,9 @@ public class Enrollment {
     private String semester;
     private double score;       // 0 to 100
     private boolean completed;
+    private GradingStrategy gradingStrategy;
 
-    public Enrollment(Student student, Course course, String semester) throws InvalidDataException {
+    public Enrollment(Student student, Course course, String semester, GradingStrategy gradingStrategy) throws InvalidDataException {
         if (student == null || course == null) {
             throw new InvalidDataException("Error! Student and course cannot be null.");
         }
@@ -19,6 +20,7 @@ public class Enrollment {
         this.student = student;
         this.course = course;
         this.semester = semester.trim();
+        this.gradingStrategy = gradingStrategy;
     }
 
     public Student getStudent() {
