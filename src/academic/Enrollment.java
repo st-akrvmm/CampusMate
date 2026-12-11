@@ -78,10 +78,10 @@ public class Enrollment {
     }
 
     public String getStatus() {
-        if (completed && getScore() >= 60) {
+        if (completed && gradingStrategy.isPassing(getScore())) {
             return "Completed - Passed";
         }
-        if (completed && getScore() < 60) {
+        if (completed && !gradingStrategy.isPassing(getScore())) {
             return "Completed - Failed";
         }
         return "In progress";
