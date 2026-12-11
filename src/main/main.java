@@ -70,5 +70,8 @@ public class main {
             System.out.println("  " + enrollment);
         }
 
+        GradingStrategy s = new StandardGradingStrategy(); System.out.println(s.getLetterGrade(85));
+        GradingStrategy t = new PassFailGradingStrategy(50); System.out.println(t.getLetterGrade(90));
+
     }
 }
