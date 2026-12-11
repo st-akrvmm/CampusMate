@@ -10,6 +10,8 @@ public class StandardGradingStrategy implements GradingStrategy{
             return "B";
         } else if (score >= 70) {
             return "C";
+        } else if (score >= 60) {
+            return "D";
         }
         return "F";
     }
@@ -22,7 +24,7 @@ public class StandardGradingStrategy implements GradingStrategy{
     }
 
     public double getGradePoints(double score){
-        if(score >= 90){I
+        if(score >= 90){
             return 4.0;
         }
         if(score >= 80){
