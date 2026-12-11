@@ -10,17 +10,27 @@ public class PassFailGradingStrategy implements GradingStrategy{
         this.passingThreshold = passingThreshold;
     }
 
-    Public String getLetterGrade(int passingThreshold){
-        if(passingThreshold >= 60){
-            return "Passed - P";
+    @Override
+    public String getLetterGrade(double score){
+        if(score >= passingThreshold){
+            return "P";
         }
-        return "Failed - F";
+        return "F";
     }
 
-
-
-    boolean isPassing(double score){
-
+    @Override
+    public boolean isPassing(double score){
+        if(score >= passingThreshold){
+            return true;
+        }
+        return false;
     }
-    double getGradePoints(double score)
+
+    @Override
+    public double getGradePoints(double score){
+        if(score >= passingThreshold){
+            return 4.0;
+        }
+        return 0.0;
+    }
 }
