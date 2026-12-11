@@ -35,6 +35,25 @@ public class Enrollment {
         return course;
     }
 
+    public GradingStrategy getGradingStrategy() {
+        return gradingStrategy;
+    }
+
+    public void setGradingStrategy(GradingStrategy gradingStrategy) throws InvalidDataException {
+        if (gradingStrategy == null) {
+            throw new InvalidDataException("Error! Grading Strategy cannot be empty!");
+        }
+        this.gradingStrategy = gradingStrategy;
+    }
+
+    public String getLetterGrade() {
+        return gradingStrategy.getLetterGrade(score);
+    }
+
+    public double getGradePoints() {
+        return gradingStrategy.getGradePoints(score);
+    }
+
     public String getSemester() {
         return semester;
     }
