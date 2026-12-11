@@ -17,6 +17,10 @@ public class Enrollment {
         if (semester == null || semester.trim().isEmpty()) {
             throw new InvalidDataException("Error! Semester cannot be empty.");
         }
+        if(gradingStrategy == null){
+            throw new InvalidDataException("Error! Grading Strategy cannot be empty!");
+        }
+
         this.student = student;
         this.course = course;
         this.semester = semester.trim();
