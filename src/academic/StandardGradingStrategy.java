@@ -16,6 +16,7 @@ public class StandardGradingStrategy implements GradingStrategy{
         return "F";
     }
 
+    @Override
     public boolean isPassing(double score){
         if(score >= 60){
             return true;
@@ -23,6 +24,7 @@ public class StandardGradingStrategy implements GradingStrategy{
         return false;
     }
 
+    @Override
     public double getGradePoints(double score){
         if(score >= 90){
             return 4.0;
