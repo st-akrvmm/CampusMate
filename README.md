@@ -85,3 +85,5 @@ There is no login. The demo data is hard-coded in `src/main/main.java`.
 ## Notes
 
 This is still a work in progress. Academic data saves to `data/campus.csv`; finance data saves to `data/incomes.csv`, `data/expenses.csv`, `data/budgets.csv`, and `data/savings-goals.csv` when you exit. Course lists are not saved, only people and enrollments.
+
+
