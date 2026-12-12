@@ -42,6 +42,15 @@ java -cp out main.main
 
 You can also run `main.main` directly from IntelliJ.
 
+The finance features have a separate console entry point. Compile and run it with:
+
+```bash
+javac -d out src/utilities/FileManager.java src/utilities/InvalidDataException.java src/finance/*.java src/storage/FinanceStorage.java
+java -cp out finance.FinanceApp
+```
+
+Finance records are loaded from and saved to CSV files in `data/` when you exit.
+
 The output should look like this:
 
 ```text
