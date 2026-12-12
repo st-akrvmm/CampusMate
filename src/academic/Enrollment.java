@@ -8,17 +8,23 @@ public class Enrollment {
     private String semester;
     private double score;       // 0 to 100
     private boolean completed;
+    private GradingStrategy gradingStrategy;
 
-    public Enrollment(Student student, Course course, String semester) throws InvalidDataException {
+    public Enrollment(Student student, Course course, String semester, GradingStrategy gradingStrategy) throws InvalidDataException {
         if (student == null || course == null) {
             throw new InvalidDataException("Error! Student and course cannot be null.");
         }
         if (semester == null || semester.trim().isEmpty()) {
             throw new InvalidDataException("Error! Semester cannot be empty.");
         }
+        if(gradingStrategy == null){
+            throw new InvalidDataException("Error! Grading Strategy cannot be empty!");
+        }
+
         this.student = student;
         this.course = course;
         this.semester = semester.trim();
+        this.gradingStrategy = gradingStrategy;
     }
 
     public Student getStudent() {
@@ -27,6 +33,25 @@ public class Enrollment {
 
     public Course getCourse() {
         return course;
+    }
+
+    public GradingStrategy getGradingStrategy() {
+        return gradingStrategy;
+    }
+
+    public void setGradingStrategy(GradingStrategy gradingStrategy) throws InvalidDataException {
+        if (gradingStrategy == null) {
+            throw new InvalidDataException("Error! Grading Strategy cannot be empty!");
+        }
+        this.gradingStrategy = gradingStrategy;
+    }
+
+    public String getLetterGrade() {
+        return gradingStrategy.getLetterGrade(score);
+    }
+
+    public double getGradePoints() {
+        return gradingStrategy.getGradePoints(score);
     }
 
     public String getSemester() {
@@ -53,10 +78,10 @@ public class Enrollment {
     }
 
     public String getStatus() {
-        if (completed && getScore() >= 60) {
+        if (completed && gradingStrategy.isPassing(getScore())) {
             return "Completed - Passed";
         }
-        if (completed && getScore() < 60) {
+        if (completed && !gradingStrategy.isPassing(getScore())) {
             return "Completed - Failed";
         }
         return "In progress";

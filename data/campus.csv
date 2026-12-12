@@ -1,0 +1,6 @@
+STUDENT,202400610,Akram,amsani@uofcanada.edu.eg,Data Analytics
+STUDENT,123456786,Sani,examplestudent@gmail.com,Mechanical Engineering
+STUDENT,123456759,Tahir,tahir@example.com,Undeclared
+LECTURER,123456789,Joseph,joseph@example.com,98789.78
+ENROLLMENT,202400610,CHEM101,Chemistry,Fall 2026,85.0,true,PASSFAIL,50
+ENROLLMENT,202400610,CS101,Java,Fall 2026,0.0,false,STANDARD,0
