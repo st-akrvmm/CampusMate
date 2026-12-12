@@ -6,8 +6,7 @@ import utilities.InvalidDataException;
 
 public class AcademicService {
     public double calculateGPA(Student student) throws utilities.InvalidDataException {
-        if(student == null) throw new InvalidDataException("Error! Student cannot be empty"){
-        };
+        if(student == null) throw new InvalidDataException("Error! Student cannot be empty");
 
         double total = 0.0;
         int count = 0;
