@@ -19,7 +19,7 @@ We are a team of two.
 - `Course` just stores a course code and title.
 - `AcademicActivity` is the parent of `Assignment`, `Exam` and `Quiz`. Each child writes its own description.
 - `Campus` keeps a list of people and checks for duplicate IDs and emails using a list, a map and a set.
-- `Enrollment` connects one student to one course for a semester. It also stores the score and whether the course is completed.
+- `Enrollment` connects one student to one course for a semester. It also stores the score, whether the course is completed, and a grading strategy. `GradingStrategy` is an interface with two implementations, `StandardGradingStrategy` and `PassFailGradingStrategy`, so the same enrollment can use different grading rules.
 - `utilities.InvalidDataException` is used when data is invalid, for example an empty name, a bad email, or a score outside 0 to 100.
 
 ## How to run
@@ -29,14 +29,14 @@ You need a JDK. I used JDK 27.0.1.0.2. The code itself is basic Java and does no
 From the project folder on Windows:
 
 ```powershell
-javac -d out src\academic\*.java src\main\main.java
+javac -d out src\utilities\*.java src\academic\*.java src\main\main.java
 java -cp out main.main
 ```
 
 On macOS or Linux:
 
 ```bash
-javac -d out src/academic/*.java src/main/main.java
+javac -d out src/utilities/*.java src/academic/*.java src/main/main.java
 java -cp out main.main
 ```
 

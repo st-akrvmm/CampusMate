@@ -61,9 +61,6 @@ public class main {
         Enrollment enrollment1 = new Enrollment(student1, chem101, "Fall 2026", new PassFailGradingStrategy(50));
         enrollment1.setScore(85);
         enrollment1.markCompleted();
-        enrollment1.getLetterGrade();
-        System.out.println(enrollment1.getLetterGrade());
-        System.out.println("&&&&&&&&&&&&&&&&&&&&&&&&&");
         Enrollment enrollment2 = new Enrollment(student1, cs101, "Fall 2026", new StandardGradingStrategy());
         student1.addEnrollment(enrollment1);
         student1.addEnrollment(enrollment2);
@@ -72,9 +69,6 @@ public class main {
         for (Enrollment enrollment : student1.getEnrollments()) {
             System.out.println("  " + enrollment);
         }
-
-        GradingStrategy s = new StandardGradingStrategy(); System.out.println(s.getLetterGrade(85));
-        GradingStrategy t = new PassFailGradingStrategy(50); System.out.println(t.getLetterGrade(90));
 
     }
 }
