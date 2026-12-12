@@ -2,11 +2,34 @@ package main;
 
 import academic.*;
 import service.AcademicService;
+import storage.CampusStorage;
 import ui.ConsoleMenu;
 import utilities.InvalidDataException;
 
+import java.io.IOException;
+
 public class main {
     public static void main(String[] args) throws InvalidDataException {
+        CampusStorage storage = new CampusStorage();
+        Campus campus;
+
+        if (storage.fileExists()) {
+            try {
+                campus = storage.load();
+                System.out.println("Loaded saved data.");
+            } catch (InvalidDataException | IOException | NumberFormatException e) {
+                System.out.println("Error! Could not load saved data. Starting with sample data.");
+                campus = seedCampus();
+            }
+        } else {
+            campus = seedCampus();
+        }
+
+        ConsoleMenu menu = new ConsoleMenu(campus, new AcademicService(), storage);
+        menu.start();
+    }
+
+    private static Campus seedCampus() throws InvalidDataException {
 
         AcademicActivity a1 = new Assignment("Problem Set 1", "Math", "2026-12-12", 10);
         AcademicActivity a2 = new Assignment("Problem Set 1", "Math", "2026-12-12", 10);
@@ -40,7 +63,6 @@ public class main {
         student1.addEnrollment(enrollment1);
         student1.addEnrollment(enrollment2);
 
-        ConsoleMenu menu = new ConsoleMenu(campus, new AcademicService());
-        menu.start();
+        return campus;
     }
 }

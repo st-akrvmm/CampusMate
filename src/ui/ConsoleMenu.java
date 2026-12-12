@@ -2,8 +2,10 @@ package ui;
 
 import academic.*;
 import service.AcademicService;
+import storage.CampusStorage;
 import utilities.InvalidDataException;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -11,11 +13,13 @@ import java.util.Scanner;
 public class ConsoleMenu {
     private Campus campus;
     private AcademicService service;
+    private CampusStorage storage;
     private Scanner scanner;
 
-    public ConsoleMenu(Campus campus, AcademicService service) {
+    public ConsoleMenu(Campus campus, AcademicService service, CampusStorage storage) {
         this.campus = campus;
         this.service = service;
+        this.storage = storage;
         this.scanner = new Scanner(System.in);
     }
 
@@ -44,7 +48,11 @@ public class ConsoleMenu {
                     case "6":
                         showEnrollmentsAndGPA();
                         break;
+                    case "7":
+                        showAtRiskStudents();
+                        break;
                     case "0":
+                        saveData();
                         System.out.println("Goodbye.");
                         return;
                     default:
@@ -55,9 +63,19 @@ public class ConsoleMenu {
             } catch (NumberFormatException e) {
                 System.out.println("Error! Invalid number entered.");
             } catch (NoSuchElementException e) {
+                saveData();
                 System.out.println("Goodbye.");
                 return;
             }
+        }
+    }
+
+    private void saveData() {
+        try {
+            storage.save(campus);
+            System.out.println("Data saved.");
+        } catch (IOException e) {
+            System.out.println("Error! Could not save data.");
         }
     }
 
@@ -69,6 +87,7 @@ public class ConsoleMenu {
         System.out.println("4) Enroll student in a course");
         System.out.println("5) Set score / complete enrollment");
         System.out.println("6) Show enrollments and GPA");
+        System.out.println("7) Show at-risk students");
         System.out.println("0) Exit");
     }
 
@@ -148,8 +167,7 @@ public class ConsoleMenu {
             throw new InvalidDataException("Error! Enter Standard or PassFail.");
         }
 
-        Enrollment enrollment = new Enrollment(student, course, semester, strategy);
-        student.addEnrollment(enrollment);
+        Enrollment enrollment = service.enrollStudent(student, course, semester, strategy);
         System.out.println("Enrolled: " + enrollment);
     }
 
@@ -193,5 +211,18 @@ public class ConsoleMenu {
         }
 
         System.out.println("GPA: " + String.format("%.2f", service.calculateGPA(student)));
+    }
+
+    private void showAtRiskStudents() throws InvalidDataException {
+        List<Student> students = service.getAtRiskStudents(campus);
+
+        if (students.isEmpty()) {
+            System.out.println("No at-risk students.");
+            return;
+        }
+
+        for (Student student : students) {
+            System.out.println(student.getName() + " (ID " + student.getId() + ")");
+        }
     }
 }

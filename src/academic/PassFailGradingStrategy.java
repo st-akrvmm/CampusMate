@@ -10,6 +10,10 @@ public class PassFailGradingStrategy implements GradingStrategy{
         this.passingThreshold = passingThreshold;
     }
 
+    public int getPassingThreshold() {
+        return passingThreshold;
+    }
+
     @Override
     public String getLetterGrade(double score){
         if(score >= passingThreshold){
