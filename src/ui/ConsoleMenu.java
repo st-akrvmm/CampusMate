@@ -4,6 +4,7 @@ import academic.*;
 import finance.*;
 import service.AcademicService;
 import storage.CampusStorage;
+import storage.FinanceStorage;
 import utilities.InvalidDataException;
 
 import java.io.IOException;
@@ -17,14 +18,17 @@ public class ConsoleMenu {
     private Campus campus;
     private AcademicService service;
     private CampusStorage storage;
+    private FinanceStorage financeStorage;
     private FinanceManager finance;
     private Scanner scanner;
 
-    public ConsoleMenu(Campus campus, AcademicService service, CampusStorage storage, FinanceManager finance) {
+    public ConsoleMenu(Campus campus, AcademicService service, CampusStorage storage,
+                       FinanceManager finance, FinanceStorage financeStorage) {
         this.campus = campus;
         this.service = service;
         this.storage = storage;
         this.finance = finance;
+        this.financeStorage = financeStorage;
         this.scanner = new Scanner(System.in);
     }
 
@@ -81,9 +85,10 @@ public class ConsoleMenu {
     private void saveData() {
         try {
             storage.save(campus);
+            financeStorage.save(finance);
             System.out.println("Data saved.");
         } catch (IOException e) {
-            System.out.println("Error! Could not save data.");
+            System.out.println("Error! Could not save data: " + e.getMessage());
         }
     }
 

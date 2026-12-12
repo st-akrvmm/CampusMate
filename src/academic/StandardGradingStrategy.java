@@ -2,6 +2,7 @@ package academic;
 
 public class StandardGradingStrategy implements GradingStrategy{
 
+    // Converts a percentage score to a standard letter grade.
     @Override
     public String getLetterGrade(double score) {
         if (score >= 90) {
@@ -16,6 +17,7 @@ public class StandardGradingStrategy implements GradingStrategy{
         return "F";
     }
 
+    // Checks for a passing score of 60 or higher.
     @Override
     public boolean isPassing(double score){
         if(score >= 60){
@@ -24,6 +26,7 @@ public class StandardGradingStrategy implements GradingStrategy{
         return false;
     }
 
+    // Converts the standard letter grade to grade points.
     @Override
     public double getGradePoints(double score){
         if(score >= 90){

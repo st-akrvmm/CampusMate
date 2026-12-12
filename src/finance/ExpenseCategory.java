@@ -7,4 +7,6 @@ public enum ExpenseCategory {
     ENTERTAINMENT,
     EDUCATION,
     OTHER;
+
+
 }

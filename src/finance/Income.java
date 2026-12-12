@@ -8,7 +8,7 @@ public class Income {
     private String description;
 
     public Income(double amount, String source, LocalDate date, String description) {
-        if (amount <= 0) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             throw new IllegalArgumentException("Amount must be greater than 0.");
         }
         if (source == null || source.isBlank()) {
@@ -39,7 +39,7 @@ public class Income {
     }
 
     public void setAmount(double amount) {
-        if (amount <= 0) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             throw new IllegalArgumentException("Amount must be greater than 0.");
         }
         this.amount = amount;

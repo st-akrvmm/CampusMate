@@ -4,6 +4,7 @@ import academic.*;
 import finance.*;
 import service.AcademicService;
 import storage.CampusStorage;
+import storage.FinanceStorage;
 import ui.ConsoleMenu;
 import utilities.InvalidDataException;
 
@@ -11,8 +12,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 public class main {
-    public static void main(String[] args) throws InvalidDataException {
+    public static void main(String[] args) throws InvalidDataException, FinanceException {
         CampusStorage storage = new CampusStorage();
+        FinanceStorage financeStorage = new FinanceStorage();
         Campus campus;
 
         if (storage.fileExists()) {
@@ -27,23 +29,31 @@ public class main {
             campus = seedCampus();
         }
 
-        FinanceManager finance = new FinanceManager();
+        FinanceManager finance;
         try {
-            Expense books = new Expense("Books", 200, ExpenseCategory.EDUCATION, "2026-12-02");
-            Budget budget = new Budget(1000, "December", 2026);
-            budget.addExpense(books);
-            finance.addBudget(budget);
-            finance.addExpense(books);
-            finance.addIncome(new Income(5000, "Salary", LocalDate.of(2026, 12, 1), "Monthly salary"));
-            SavingsGoal laptop = new SavingsGoal("Laptop", 10000);
-            laptop.addSavings(500);
-            finance.addSavingsGoal(laptop);
-        } catch (FinanceException e) {
-            System.out.println("Error! " + e.getMessage());
+            finance = financeStorage.hasSavedData() ? financeStorage.load() : seedFinance();
+        } catch (IOException e) {
+            System.out.println("Error! Could not load finance data: " + e.getMessage());
+            return;
         }
 
-        ConsoleMenu menu = new ConsoleMenu(campus, new AcademicService(), storage, finance);
+        ConsoleMenu menu = new ConsoleMenu(campus, new AcademicService(), storage,
+                finance, financeStorage);
         menu.start();
+    }
+
+    private static FinanceManager seedFinance() throws FinanceException {
+        FinanceManager finance = new FinanceManager();
+        Expense books = new Expense("Books", 200, ExpenseCategory.EDUCATION, "2026-12-02");
+        Budget budget = new Budget(1000, "December", 2026);
+        budget.addExpense(books);
+        finance.addBudget(budget);
+        finance.addExpense(books);
+        finance.addIncome(new Income(5000, "Salary", LocalDate.of(2026, 12, 1), "Monthly salary"));
+        SavingsGoal laptop = new SavingsGoal("Laptop", 10000);
+        laptop.addSavings(500);
+        finance.addSavingsGoal(laptop);
+        return finance;
     }
 
     private static Campus seedCampus() throws InvalidDataException {

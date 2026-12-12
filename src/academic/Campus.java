@@ -14,6 +14,7 @@ public class Campus {
     private Map<Integer, Person> peopleById = new HashMap<>();
     private Set<String> emails = new HashSet<>();
 
+    // Adds a person unless their ID or email is already registered.
     public void addPerson(Person person) throws InvalidDataException {
         if (person == null) {
             throw new InvalidDataException("Error! Person cannot be null.");
@@ -34,14 +35,17 @@ public class Campus {
         emails.add(email);
     }
 
+    // Finds a person by ID, or returns null if there is no match.
     public Person findById(int id) {
         return peopleById.get(id);
     }
 
+    // Gets a copy of everyone registered at the campus.
     public List<Person> getAllPeople() {
         return new ArrayList<>(people);
     }
 
+    // Counts the people registered at the campus.
     public int getPersonCount() {
         return people.size();
     }
