@@ -26,4 +26,5 @@ AI USAGE DURING THE PROJECT
 2: Used AI to write the Person.java email validator cleaned.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$") format
 3: Used AI to write the README.md file
 4: Had AI teach me concepts and find me resources to learn from both video and reading (read some official java docs)
-5: Thinking of using AI to write nice and short comments above all my methods in each class explaining what each one does
+5: Used AI to add short comments above methods in the academic classes
+6: Used AI to help with the ConsoleMenu and the test classes
