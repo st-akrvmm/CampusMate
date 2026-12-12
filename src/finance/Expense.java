@@ -10,10 +10,10 @@ public class Expense {
         if (description == null || description.trim().isEmpty()) {throw new IllegalArgumentException("Description cannot be empty.");
         }
         if (amount <= 0) {throw new IllegalArgumentException("Amount cannot be negative.");}
-        if (category == null) {throw new IllegalArgumentException("Category cannot be null.");}
+        if (expenseCategory == null) {throw new IllegalArgumentException("Category cannot be null.");}
         this.description = description;
         this.amount = amount;
-        this.category = category;
+        this.category = expenseCategory;
         this.date = date;
     }
     public String getDescription() {

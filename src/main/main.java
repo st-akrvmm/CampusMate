@@ -1,12 +1,14 @@
 package main;
 
 import academic.*;
+import finance.*;
 import service.AcademicService;
 import storage.CampusStorage;
 import ui.ConsoleMenu;
 import utilities.InvalidDataException;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class main {
     public static void main(String[] args) throws InvalidDataException {
@@ -25,7 +27,22 @@ public class main {
             campus = seedCampus();
         }
 
-        ConsoleMenu menu = new ConsoleMenu(campus, new AcademicService(), storage);
+        FinanceManager finance = new FinanceManager();
+        try {
+            Expense books = new Expense("Books", 200, ExpenseCategory.EDUCATION, "2026-12-02");
+            Budget budget = new Budget(1000, "December", 2026);
+            budget.addExpense(books);
+            finance.addBudget(budget);
+            finance.addExpense(books);
+            finance.addIncome(new Income(5000, "Salary", LocalDate.of(2026, 12, 1), "Monthly salary"));
+            SavingsGoal laptop = new SavingsGoal("Laptop", 10000);
+            laptop.addSavings(500);
+            finance.addSavingsGoal(laptop);
+        } catch (FinanceException e) {
+            System.out.println("Error! " + e.getMessage());
+        }
+
+        ConsoleMenu menu = new ConsoleMenu(campus, new AcademicService(), storage, finance);
         menu.start();
     }
 

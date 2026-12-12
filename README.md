@@ -2,14 +2,14 @@
 
 CampusMate is a Java project for students and lecturers at a university. It models people, courses and academic activities like assignments, exams and quizzes.
 
-Right now `main.java` loads saved data from `data/campus.csv` when the file exists, otherwise it starts with sample students, a lecturer and two enrollments for Akram. It then opens a console menu. From the menu you can add people, enroll students, set scores, and see enrollments, GPA and at-risk students. Data saves when you exit the menu.
+Right now `main.java` loads saved data from `data/campus.csv` when the file exists, otherwise it starts with sample students, a lecturer and two enrollments for Akram. It then opens a console menu. From the menu you can add people, enroll students, set scores, and see enrollments, GPA and at-risk students. Option 8 opens a finance menu for income, expenses, budgets and savings goals. Data saves when you exit the menu.
 
 ## Team
 
 We are a team of two.
 
-- Akram Mohamed: academic side of the project, like students, lecturers, courses, activities and enrollments
-- My teammate: the finance part of the project
+- Akram: academic side of the project, like students, lecturers, courses, activities and enrollments
+- Joury: the finance part of the project: Budget, Expense, Income and SavingGoal 
 
 ## What is in the code so far
 
@@ -23,6 +23,7 @@ We are a team of two.
 - `AcademicService` in the `service` package calculates GPA from a student's completed enrollments, enrolls students with a 5-course-per-semester limit, and finds at-risk students (failed a completed course or GPA below 2.0).
 - `ConsoleMenu` in the `ui` package is the console menu. It catches invalid input and domain errors and prints the error message instead of crashing. It saves data when you exit.
 - `CampusStorage` in the `storage` package converts people and enrollments to lines in `data/campus.csv` and back. File reading and writing is done by `FileManager` in `utilities`, teammate finance code that already uses try-with-resources.
+- `FinanceManager` and the finance classes (`Income`, `Expense`, `Budget`, `SavingsGoal`, `ExpenseCategory`) in the `finance` package, teammate work. Finance records stay in memory only for now.
 - `utilities.InvalidDataException` is used when data is invalid, for example an empty name, a bad email, or a score outside 0 to 100.
 
 ## How to run
@@ -47,7 +48,7 @@ You can also run `main.main` directly from IntelliJ.
 
 ## Tests
 
-Run `mvn test`. Tests live in `test/tests` and cover grading policies, GPA, duplicate ID/email/enrollment checks, the semester course limit, at-risk detection, and save/load round-trip. Manual javac commands above do not compile the tests.
+Run `mvn test`. Tests live in `test/tests` and cover grading policies, GPA, duplicate ID/email/enrollment checks, the semester course limit, at-risk detection, save/load round-trip, and finance totals, budget spending and savings goals. Manual javac commands above do not compile the tests.
 
 Choosing option 6 for Akram should look like this:
 
@@ -83,4 +84,4 @@ There is no login. The demo data is hard-coded in `src/main/main.java`.
 
 ## Notes
 
-This is still a work in progress. Data saves on exit to `data/campus.csv`. Course lists are not saved, only people and enrollments.
+This is still a work in progress. Data saves on exit to `data/campus.csv`. Course lists are not saved, only people and enrollments. Finance records are not saved yet.

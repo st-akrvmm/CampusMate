@@ -1,11 +1,14 @@
 package ui;
 
 import academic.*;
+import finance.*;
 import service.AcademicService;
 import storage.CampusStorage;
 import utilities.InvalidDataException;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -14,12 +17,14 @@ public class ConsoleMenu {
     private Campus campus;
     private AcademicService service;
     private CampusStorage storage;
+    private FinanceManager finance;
     private Scanner scanner;
 
-    public ConsoleMenu(Campus campus, AcademicService service, CampusStorage storage) {
+    public ConsoleMenu(Campus campus, AcademicService service, CampusStorage storage, FinanceManager finance) {
         this.campus = campus;
         this.service = service;
         this.storage = storage;
+        this.finance = finance;
         this.scanner = new Scanner(System.in);
     }
 
@@ -50,6 +55,9 @@ public class ConsoleMenu {
                         break;
                     case "7":
                         showAtRiskStudents();
+                        break;
+                    case "8":
+                        financeMenu();
                         break;
                     case "0":
                         saveData();
@@ -88,6 +96,7 @@ public class ConsoleMenu {
         System.out.println("5) Set score / complete enrollment");
         System.out.println("6) Show enrollments and GPA");
         System.out.println("7) Show at-risk students");
+        System.out.println("8) Finance menu");
         System.out.println("0) Exit");
     }
 
@@ -224,5 +233,173 @@ public class ConsoleMenu {
         for (Student student : students) {
             System.out.println(student.getName() + " (ID " + student.getId() + ")");
         }
+    }
+
+    private void financeMenu() {
+        while (true) {
+            try {
+                System.out.println("--- Finance menu ---");
+                System.out.println("1) Add income");
+                System.out.println("2) Add expense");
+                System.out.println("3) Add budget");
+                System.out.println("4) Add savings goal");
+                System.out.println("5) Add savings to a goal");
+                System.out.println("6) Show finance summary");
+                System.out.println("0) Back");
+
+                String choice = ask("Choose an option: ");
+
+                switch (choice) {
+                    case "1":
+                        addIncome();
+                        break;
+                    case "2":
+                        addExpense();
+                        break;
+                    case "3":
+                        addBudget();
+                        break;
+                    case "4":
+                        addSavingsGoal();
+                        break;
+                    case "5":
+                        addSavingsToGoal();
+                        break;
+                    case "6":
+                        showFinanceSummary();
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Error! Choose a number from the menu.");
+                }
+            } catch (FinanceException e) {
+                System.out.println("Error! " + e.getMessage());
+            } catch (NumberFormatException e) {
+                System.out.println("Error! Invalid number entered.");
+            } catch (DateTimeParseException e) {
+                System.out.println("Error! Invalid date. Use yyyy-mm-dd.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private void addIncome() {
+        Income income = new Income(
+                askDouble("Enter amount: "),
+                ask("Enter source: "),
+                LocalDate.parse(ask("Enter date (yyyy-mm-dd): ")),
+                ask("Enter description: "));
+        finance.addIncome(income);
+        System.out.println("Added income: " + income.getSource() + " " + money(income.getAmount()));
+    }
+
+    private void addExpense() throws FinanceException {
+        ExpenseCategory category;
+        try {
+            category = ExpenseCategory.valueOf(ask("Enter category (FOOD, TRANSPORT, SHOPPING, ENTERTAINMENT, EDUCATION, OTHER): ").toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Error! Unknown category.");
+        }
+
+        Expense expense = new Expense(
+                ask("Enter description: "),
+                askDouble("Enter amount: "),
+                category,
+                ask("Enter date: "));
+
+        List<Budget> budgets = finance.getBudgets();
+        if (!budgets.isEmpty()) {
+            for (int i = 0; i < budgets.size(); i++) {
+                Budget b = budgets.get(i);
+                System.out.println((i + 1) + ") " + b.getMonth() + " " + b.getYear() + " limit " + money(b.getMonthlyLimit()));
+            }
+            int choice = askInt("Add to budget number (0 for none): ");
+            if (choice < 0 || choice > budgets.size()) {
+                throw new IllegalArgumentException("Error! Invalid budget number.");
+            }
+            if (choice > 0) {
+                budgets.get(choice - 1).addExpense(expense);
+            }
+        }
+
+        finance.addExpense(expense);
+        System.out.println("Added expense: " + expense.getDescription() + " " + money(expense.getAmount()));
+    }
+
+    private void addBudget() {
+        Budget budget = new Budget(
+                askDouble("Enter monthly limit: "),
+                ask("Enter month: "),
+                askInt("Enter year: "));
+        finance.addBudget(budget);
+        System.out.println("Added budget: " + budget.getMonth() + " " + budget.getYear());
+    }
+
+    private void addSavingsGoal() {
+        SavingsGoal goal = new SavingsGoal(
+                ask("Enter goal name: "),
+                askDouble("Enter target amount: "));
+        finance.addSavingsGoal(goal);
+        System.out.println("Added goal: " + goal.getGoalName());
+    }
+
+    private void addSavingsToGoal() {
+        List<SavingsGoal> goals = finance.getSavingsGoals();
+        if (goals.isEmpty()) {
+            throw new IllegalArgumentException("Error! No savings goals yet.");
+        }
+
+        for (int i = 0; i < goals.size(); i++) {
+            System.out.println((i + 1) + ") " + goals.get(i));
+        }
+
+        int choice = askInt("Choose goal number: ");
+        if (choice < 1 || choice > goals.size()) {
+            throw new IllegalArgumentException("Error! Invalid goal number.");
+        }
+
+        SavingsGoal goal = goals.get(choice - 1);
+        goal.addSavings(askDouble("Enter amount: "));
+        System.out.println("Updated: " + goal);
+    }
+
+    private void showFinanceSummary() {
+        if (finance.getIncomes().isEmpty() && finance.getExpenses().isEmpty()
+                && finance.getBudgets().isEmpty() && finance.getSavingsGoals().isEmpty()) {
+            System.out.println("No finance records yet.");
+            return;
+        }
+
+        for (Income income : finance.getIncomes()) {
+            System.out.println("Income: " + income.getSource() + " " + money(income.getAmount())
+                    + " on " + income.getDate() + " - " + income.getDescription());
+        }
+
+        for (Expense expense : finance.getExpenses()) {
+            System.out.println("Expense: " + expense.getDescription() + " " + money(expense.getAmount())
+                    + " (" + expense.getCategory() + ", " + expense.getDate() + ")");
+        }
+
+        for (Budget budget : finance.getBudgets()) {
+            System.out.println("Budget " + budget.getMonth() + " " + budget.getYear()
+                    + ": limit " + money(budget.getMonthlyLimit())
+                    + ", spent " + money(budget.getTotalSpent())
+                    + ", remaining " + money(budget.getRemainingBudget())
+                    + (budget.isOverBudget() ? " OVER BUDGET" : ""));
+        }
+
+        for (SavingsGoal goal : finance.getSavingsGoals()) {
+            System.out.println(goal);
+        }
+
+        System.out.println("Total income: " + money(finance.getTotalIncome()));
+        System.out.println("Total expenses: " + money(finance.getTotalExpenses()));
+        System.out.println("Balance: " + money(finance.getBalance()));
+    }
+
+    private String money(double amount) {
+        return String.format("%.2f", amount);
     }
 }
