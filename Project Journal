@@ -7,7 +7,7 @@ Things I am learning Java Project:
 5: Polymorphism
 6: I am struggling so much with the concept of composition however something made it click for me when I just wrote the code without understanding it fully and then tried rewriting it again for a second class
 7: I was getting errors using access modifiers a topic I have struggled to truly the grasp the concepts till now, had to wrap my variables behind getters and setters and access variables through them when I had my variables private, cannot access them from another class without doing so.
-8: I keep forgetting when I make use of setter id need to use it in the constructor when doing this. eg this.salary = setSalary(salary)
+8: I keep forgetting when I make use of setter id need to use it in the constructor when doing this. eg setSalary(salary)
 9: I will be going back to the basics to learn about objects and object type and how they get stored in memory cuz it confuses me a lot sometimes
 10: This project has really taught me that I cannot cheat my learning curve and I have to struggle in order to learn
 11: I now have a depper understanding of java and how all the layers relate and move together, the UI layer, the logic layer, classes, OOP concepts etc
@@ -22,7 +22,7 @@ Three steps to creating custom Exceptions that I learned:
 AI USAGE DURING THE PROJECT
 =========
 
-1: Used AI to Gap check my code against the guidelines, I see what still needs to be fullfilled then go ahead and write the code.
+1: Used AI to gap check my code against the guidelines, I see what still needs to be done then go ahead and write the code.
 2: Used AI to write the Person.java email validator cleaned.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$") format
 3: Used AI to write the README.md file
 4: Had AI teach me concepts and find me resources to learn from both video and reading (read some official java docs)
