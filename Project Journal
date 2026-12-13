@@ -22,7 +22,7 @@ Three steps to creating custom Exceptions that I learned:
 AI USAGE DURING THE PROJECT
 =========
 
-1: Used AI to Gap check my code against the guidelines, I see what still needs to be fullfilled then go ahead and write the code.
+1: Used AI to gap check my code against the guidelines, I see what still needs to be done then go ahead and write the code.
 2: Used AI to write the Person.java email validator cleaned.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$") format
 3: Used AI to write the README.md file
 4: Had AI teach me concepts and find me resources to learn from both video and reading (read some official java docs)
